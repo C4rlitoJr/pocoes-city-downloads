@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar o Poções City</title>
+<meta name="description" content="O centro de Poções virou jogo. Baixe o launcher e veja como instalar. Só para PC, em fase alfa.">
+<meta property="og:title" content="Poções City: baixe e jogue no PC">
+<meta property="og:description" content="O centro de Poções virou jogo. Link de download e passo a passo para instalar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://c4rlitojr.github.io/pocoes-city-downloads/">
+<meta property="og:image" content="https://c4rlitojr.github.io/pocoes-city-downloads/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1c2e">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="img/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(img/archivo.woff2) format("woff2");font-weight:500 900;font-stretch:100% 125%;font-display:swap}
+:root{--azul:#0f1c2e;--azul2:#1b2f49;--creme:#fff4dc;--amarelo:#ffc24a;--laranja:#e8562b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 1.0625rem/1.5 Archivo,system-ui,sans-serif;color:var(--creme);background:var(--azul)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.faixa{max-width:1120px;margin:0 auto;padding-inline:clamp(28px,7vw,64px)}
+h2{font-weight:900;font-stretch:125%;font-size:clamp(1.75rem,5.4vw,2.75rem);line-height:1.08;text-wrap:balance}
+h3{font-weight:800;font-stretch:118%;font-size:1.25rem;line-height:1.2}
+
+/* topo */
+.topo{position:relative;text-align:center;padding-bottom:52px}
+.topo picture img{width:100%;height:auto;aspect-ratio:1500/1115;object-fit:cover}
+.topo picture::after{content:"";position:absolute;left:0;right:0;top:calc(74.3vw - 130px);height:132px;background:linear-gradient(transparent,var(--azul))}
+.chamada{position:relative;margin-top:-84px}
+.logo{width:min(300px,78vw);height:auto;margin:0 auto}
+.chamada p.frase{margin:18px auto 24px;font-size:1.1875rem;line-height:1.4;max-width:24em;text-wrap:balance}
+
+/* botao com o mesmo contorno e sombra laranja do logo */
+.botao{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;margin-inline:auto;min-height:68px;padding:12px 24px;border:4px solid var(--azul);border-radius:18px;background:var(--amarelo);color:var(--azul);font-weight:900;font-stretch:120%;font-size:1.375rem;line-height:1.1;text-decoration:none;cursor:pointer;box-shadow:0 0 0 3px var(--creme),0 10px 0 3px var(--laranja);transition:transform .1s,box-shadow .1s}
+.botao:hover{background:#ffd070}
+.botao:active{transform:translateY(7px);box-shadow:0 0 0 3px var(--creme),0 3px 0 3px var(--laranja)}
+.nota{margin-top:26px;font-size:1rem}
+.segundo{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;min-height:56px;margin:14px auto 0;padding:10px 20px;border:3px solid var(--creme);border-radius:16px;background:rgb(15 28 46/.72);color:var(--creme);font:800 1.0625rem/1.2 Archivo,sans-serif;font-stretch:112%;text-decoration:none;cursor:pointer}
+.segundo:hover{background:var(--creme);color:var(--azul)}
+#mandar[hidden]{display:none}
+
+/* instalar */
+.instalar{background:var(--amarelo);color:var(--azul);padding-block:60px 68px}
+.passos{list-style:none;padding:0;margin-top:36px;display:grid;gap:44px}
+.passos li{display:grid;gap:16px;grid-template-rows:auto 1fr auto}
+.passos h3{display:flex;align-items:center;gap:12px}
+.num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--azul);color:var(--amarelo);font-weight:900;font-size:1.375rem}
+.passos p+p{margin-top:8px}
+.passos a{font-weight:800;text-underline-offset:3px}
+.tv{padding:10px;border-radius:26px;background:var(--azul);box-shadow:0 8px 0 var(--laranja)}
+.tv img{width:100%;height:auto;border-radius:16px}
+
+/* amigos */
+.amigos{padding-block:64px 72px}
+.amigos .num{background:var(--amarelo);color:var(--azul)}
+.amigos .tv{background:var(--azul2)}
+.amigos .intro{margin-top:14px;max-width:34em}
+.dicas{margin-top:52px;display:grid;gap:22px}
+.dicas h3{margin-bottom:4px;color:var(--amarelo)}
+
+.fim{background:var(--azul2);padding-block:52px 60px;text-align:center}
+.fim .botao{margin-top:26px}
+.fim p{margin-top:34px;font-size:1rem}
+
+@media(min-width:700px){
+ .passos{grid-template-columns:1fr 1fr;gap:48px 40px}
+ .dicas{grid-template-columns:1fr 1fr;gap:28px 40px}
+}
+@media(min-width:1000px){
+ .topo{text-align:left;padding:0;min-height:600px;display:flex;align-items:center;overflow:hidden}
+ .topo picture{position:absolute;inset:0}
+ .topo picture img{width:100%;height:100%;aspect-ratio:auto;object-position:0 40%}
+ .topo picture::after{inset:0;height:auto;top:0;background:linear-gradient(90deg,rgb(15 28 46/.82) 12%,rgb(15 28 46/.5) 36%,transparent 52%)}
+ .chamada{margin:0;padding-left:clamp(56px,6vw,120px);width:calc(clamp(56px,6vw,120px) + 400px)}
+ .chamada .logo,.chamada .botao,.chamada .segundo{margin-inline:0}
+ .logo{width:380px;max-width:none}
+ .chamada p.frase{margin-inline:0}
+ .instalar,.amigos{padding-block:84px 92px}
+}
+@media(min-width:1000px) and (max-width:1250px){.topo picture img{object-position:16% 40%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="topo">
+  <picture>
+    <source media="(min-width:1000px)" srcset="img/capa.jpg">
+    <img src="img/capa-celular.jpg" width="1100" height="818" alt="Personagem do jogo, com uma TV na cabeça, andando de skate na frente da Igreja Matriz">
+  </picture>
+  <div class="faixa chamada">
+    <h1><img class="logo" src="img/logo.webp" width="1000" height="430" alt="Poções City"></h1>
+    <p class="frase">O centro de Poções virou jogo. Baixe no PC e chame os amigos.</p>
+    <a class="botao" data-baixar href="https://github.com/C4rlitoJr/pocoes-city-downloads/releases/download/launcher-1.0.9/PocoesCityLauncher.exe">Baixar o jogo</a>
+    <p class="nota">Só para PC, com Windows 10 ou 11. Fase alfa.</p>
+    <button class="segundo" id="mandar" type="button" hidden>Mandar o link pro meu PC</button>
+    <a class="segundo" href="https://discord.gg/JTrvSWyuSr">Pedir código no Discord</a>
+  </div>
+</header>
+
+<section class="instalar" id="instalar">
+  <div class="faixa">
+    <h2>Como baixar e instalar</h2>
+    <ol class="passos">
+      <li>
+        <h3><span class="num">1</span>Peça seu código</h3>
+        <div><p>O teste é por convite. Entre no <a href="https://discord.gg/JTrvSWyuSr">nosso Discord</a> e escreva no canal pedir-convite. A equipe te manda o código.</p></div>
+        <div class="tv"><img src="img/discord.jpg" width="760" height="535" alt="Canal pedir-convite no Discord, com a equipe respondendo a um pedido"></div>
+      </li>
+      <li>
+        <h3><span class="num">2</span>Baixe e abra o launcher</h3>
+        <div><p>No PC, clique em <a data-baixar href="https://github.com/C4rlitoJr/pocoes-city-downloads/releases/download/launcher-1.0.9/PocoesCityLauncher.exe">baixar o jogo</a> e abra o arquivo PocoesCityLauncher.exe.</p>
+        <p>Se o Windows avisar que não conhece o programa, clique em “Mais informações” e depois em “Executar assim mesmo”.</p></div>
+        <div class="tv"><img src="img/windows.jpg" width="760" height="535" alt="Aviso do Windows com o botão Executar assim mesmo"></div>
+      </li>
+      <li>
+        <h3><span class="num">3</span>Digite o código</h3>
+        <div><p>Leia o aviso do teste alfa, coloque o código que a equipe te mandou e clique em “Entrar”. É só na primeira vez.</p></div>
+        <div class="tv"><img src="img/codigo.jpg" width="760" height="535" alt="Tela do launcher pedindo o código de convite"></div>
+      </li>
+      <li>
+        <h3><span class="num">4</span>Instale e jogue</h3>
+        <div><p>Clique em “Instalar” e espere baixar. O jogo ocupa pouco mais de 1 GB. Quando terminar, o botão vira “Jogar”.</p></div>
+        <div class="tv"><img src="img/jogar.jpg" width="760" height="535" alt="Launcher com o jogo instalado e o botão Jogar"></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="amigos">
+  <div class="faixa">
+    <h2>Como jogar com os amigos</h2>
+    <p class="intro">Cabem até 8 pessoas juntas no centro de Poções. Todo mundo precisa ter o jogo instalado e a Steam aberta.</p>
+    <ol class="passos">
+      <li>
+        <h3><span class="num">1</span>Faça amizade na Steam</h3>
+        <p>Na Steam, clique em “Amigos” e em “Adicionar um amigo”. Coloque o código de amigo da pessoa e espere ela aceitar.</p>
+        <div class="tv"><img src="img/steam.jpg" width="760" height="535" alt="Tela de adicionar um amigo na Steam"></div>
+      </li>
+      <li>
+        <h3><span class="num">2</span>Abra a cidade e chame</h3>
+        <p>No jogo, aperte Esc e escolha “Jogar com amigos”. Só uma pessoa clica em “Abrir a cidade”. Os outros clicam em “Entrar”, do lado do nome dela.</p>
+        <div class="tv"><img src="img/entrar.jpg" width="760" height="535" alt="Lista de amigos no jogo, com o botão Entrar"></div>
+      </li>
+    </ol>
+    <div class="dicas">
+      <div><h3>Algum amigo não entrou?</h3><p>Quem abriu a cidade clica em “Chamar”, e o convite chega pela Steam. Confira também se todos estão na mesma versão do jogo.</p></div>
+      <div><h3>A Steam mostra “Spacewar”?</h3><p>É assim mesmo. Esse nome aparece porque o jogo não tem página na loja.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fim">
+  <div class="faixa">
+    <h2>Bora pro centro de Poções?</h2>
+    <a class="botao" data-baixar href="https://github.com/C4rlitoJr/pocoes-city-downloads/releases/download/launcher-1.0.9/PocoesCityLauncher.exe">Baixar o jogo</a>
+    <p>Achou um erro? Conte no canal bugs do <a href="https://discord.gg/JTrvSWyuSr">Discord</a>.<br>Siga <a href="https://www.instagram.com/pocoescity.ba/">@pocoescity.ba</a> no Instagram.</p>
+  </div>
+</footer>
+
+<script>
+// Aponta os botoes para o launcher mais novo; se a consulta falhar, fica o link fixo do HTML.
+(async () => {
+  try {
+    const r = await fetch("https://api.github.com/repos/C4rlitoJr/pocoes-city-downloads/releases?per_page=100");
+    if (!r.ok) return;
+    const novo = (await r.json())
+      .filter(x => x.tag_name.startsWith("launcher-") && !x.draft && !x.prerelease)
+      .sort((a, b) => b.published_at.localeCompare(a.published_at))
+      .map(x => x.assets.find(a => a.name === "PocoesCityLauncher.exe"))
+      .find(Boolean);
+    if (novo) document.querySelectorAll("[data-baixar]").forEach(a => a.href = novo.browser_download_url);
+  } catch {}
+})();
+// No celular, oferece mandar a pagina para o PC.
+const mandar = document.getElementById("mandar");
+if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) mandar.hidden = false;
+mandar.addEventListener("click", async () => {
+  const url = location.origin + location.pathname, text = "Baixar o Poções City no PC:";
+  if (navigator.share) {
+    try { await navigator.share({ title: "Poções City", text, url }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+});
+</script>
+</body>
+</html>
