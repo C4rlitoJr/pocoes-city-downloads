@@ -191,7 +191,7 @@ html:not(.celular) summary{pointer-events:none}
     <h2>O que dá pra fazer no jogo</h2>
     <div class="tv-grade">
       <div class="tvzona">
-        <div class="vidro"><video muted playsinline preload="none" poster="v/skate.jpg" width="720" height="540" aria-label="Cena do jogo"></video></div>
+        <div class="vidro"><video muted autoplay playsinline preload="none" poster="v/skate.jpg" width="720" height="540" aria-label="Cena do jogo"></video></div>
         <button type="button" class="pausa">Pausar</button>
       </div>
       <div class="controle">
@@ -284,11 +284,12 @@ if (celular) {
   document.querySelectorAll("details").forEach(d => d.open = false);
 } else document.querySelectorAll("summary").forEach(x => x.tabIndex = -1);
 
-// TV: cada cena passa duas vezes e a TV troca de canal sozinha.
+// TV: toca sozinha e sem som. Cada cena passa duas vezes e troca; a cena escolhida pela pessoa fica repetindo.
 {
   const video = document.querySelector(".vidro video"), canais = [...document.querySelectorAll("[data-canal]")];
   const legenda = document.querySelector(".legenda"), pausa = document.querySelector(".pausa");
-  let atual = 0, voltas = 0, parado = matchMedia("(prefers-reduced-motion:reduce)").matches, visivel = false;
+  let atual = 0, voltas = 0, parado = false, visivel = false, escolhida = false;
+  video.muted = true;
   const tocar = () => { if (!parado && visivel) video.play().catch(() => {}); else video.pause(); };
   const rotulo = () => { pausa.textContent = parado ? "Tocar" : "Pausar"; };
   const ir = n => {
@@ -300,8 +301,8 @@ if (celular) {
     video.src = `v/${c.dataset.canal}.mp4`;
     tocar();
   };
-  canais.forEach((c, i) => c.addEventListener("click", () => ir(i)));
-  video.addEventListener("ended", () => { if (++voltas < 2) tocar(); else ir((atual + 1) % canais.length); });
+  canais.forEach((c, i) => c.addEventListener("click", () => { escolhida = true; parado = false; visivel = true; rotulo(); ir(i); }));
+  video.addEventListener("ended", () => { if (escolhida || ++voltas < 2) tocar(); else ir((atual + 1) % canais.length); });
   pausa.addEventListener("click", () => { parado = !parado; rotulo(); tocar(); });
   new IntersectionObserver(([e]) => {
     visivel = e.isIntersecting;
