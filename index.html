@@ -52,9 +52,10 @@ h3{font-weight:800;font-stretch:118%;font-size:1.25rem;line-height:1.2}
 .celular .so-pc{display:none}
 .celular .so-cel{display:block}
 .celular .botao.so-cel{display:flex}
-.sopc{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:360px;margin:0 auto 20px;padding:10px 16px;border-radius:14px;background:var(--creme);color:var(--azul);font-weight:900;font-stretch:118%;font-size:1.25rem;line-height:1.15;text-align:left}
-.sopc small{display:block;font-weight:700;font-stretch:100%;font-size:1rem}
-.botao.mandar{font-size:1.1875rem;font-stretch:106%;padding-inline:12px}
+.sopc{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 24px;background:var(--creme);color:var(--azul);font-weight:600;font-size:1rem;line-height:1.25}
+.sopc svg{flex:none;width:34px;height:34px}
+.sopc b{display:block;font-weight:900;font-stretch:122%;font-size:1.3125rem;line-height:1.15}
+.botao.mandar{font-size:1.1875rem}
 .aviso{max-width:360px;margin:0 auto 18px;font-weight:700;text-wrap:balance}
 .convite{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;width:100%;max-width:360px;margin:28px auto 0;padding:10px 10px 10px 16px;border-radius:16px;background:var(--azul2);color:var(--creme);text-align:left}
 .convite .rot{font-size:1rem;line-height:1.2}
@@ -74,22 +75,70 @@ h3{font-weight:800;font-stretch:118%;font-size:1.25rem;line-height:1.2}
 .num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--azul);color:var(--amarelo);font-weight:900;font-size:1.375rem}
 .passos p+p{margin-top:8px}
 .passos a{font-weight:800;text-underline-offset:3px}
-.tv{padding:10px;border-radius:26px;background:var(--azul);box-shadow:0 8px 0 var(--laranja)}
-.tv img{width:100%;height:auto;border-radius:16px}
+.tv{padding:10px;border-radius:26px;background:var(--azul);box-shadow:0 8px 0 var(--laranja);container-type:inline-size}
+/* telas desenhadas: o tamanho acompanha a largura da moldura */
+.tela{aspect-ratio:10/7;border-radius:16px;overflow:hidden;padding:6cqw;display:flex;flex-direction:column;gap:3cqw;font-size:max(13px,4.3cqw);line-height:1.35;color:#fff}
+.passos .tela p{margin:0}
+.tela .t{font-weight:800;font-size:1.25em;line-height:1.2}
+.tela .li{display:flex;align-items:center;justify-content:space-between;gap:3cqw}
+.win{background:#0063b1;font-family:"Segoe UI",system-ui,sans-serif}
+.win .t{font-weight:400}
+.win .bts{margin-top:auto;display:flex;justify-content:flex-end;gap:3cqw}
+.win .bts span{white-space:nowrap;font-size:.94em;border:2px solid #fff;padding:1.6cqw 3cqw}
+.win .alvo{outline:4px solid var(--amarelo);outline-offset:2px}
+.lan{justify-content:flex-end;background:linear-gradient(rgb(15 28 46/.35),var(--azul) 72%),url(img/capa-celular.jpg) 40% 20%/cover;color:var(--creme)}
+.lan .campo,.lan .am{text-align:center;border-radius:3.4cqw;padding:3cqw;font-weight:800}
+.lan .campo{background:var(--creme);color:#5d6673;letter-spacing:.04em}
+.lan .am{background:var(--amarelo);color:var(--azul);font-stretch:118%}
+.lan .gr{font-size:1.8em;padding:4cqw}
+.ste{background:#1b2838;justify-content:center}
+.ste .rt{color:#7cc4f5}
+.ste .cx{flex:1;background:#0d141d;color:#b8c4d0;padding:2.6cqw 3cqw;border-radius:1cqw}
+.ste .az{background:#1a78c2;padding:2.6cqw 3cqw;border-radius:1cqw;font-weight:700;white-space:nowrap}
+.ent{background:var(--azul);justify-content:center;gap:2cqw}
+.ami{display:flex;align-items:center;gap:2.4cqw;padding:1.8cqw 2.4cqw;border-radius:2.4cqw;border:2px solid transparent;font-size:.92em;line-height:1.2}
+.ami img{width:9cqw;height:9cqw;border-radius:1.6cqw;object-fit:cover;flex:none}
+.ami span{color:#c3cad3;font-size:.86em}
+.ami b{white-space:nowrap}
+.ami.on{border-color:var(--amarelo)}
+.ami i{margin-left:auto;font-style:normal;font-weight:800;color:var(--amarelo)}
+
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+html:not(.celular) summary{pointer-events:none}
+.celular summary{position:relative;padding-right:56px;cursor:pointer}
+.celular summary span{margin-top:8px;font-weight:600}
+.celular summary::after{content:"";position:absolute;right:8px;top:12px;width:16px;height:16px;border:solid currentColor;border-width:0 5px 5px 0;transform:rotate(45deg);transition:transform .2s}
+.celular details[open]>summary::after{transform:translateY(8px) rotate(225deg)}
+.celular .instalar,.celular .amigos{padding-block:40px 44px}
+
+/* a TV do personagem mostrando o jogo */
+.tv-sec{padding-block:20px 64px}
+.tv-grade{display:grid;gap:22px;margin-top:28px}
+.tvzona{position:relative;padding:5.2% 5.2% 6.4%;border-radius:34px;background:#2b3245;box-shadow:inset 0 -10px 0 #1f2536,inset 0 3px 0 #465069,0 10px 0 var(--laranja)}
+.vidro{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 4px #131a2a,0 0 0 6px #4f8dff}
+.vidro video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pausa{position:absolute;right:calc(5.2% + 10px);bottom:calc(6.4% + 10px);min-width:88px;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:rgb(15 28 46/.86);color:var(--creme);font:800 1rem Archivo,sans-serif;cursor:pointer}
+.legenda{font-weight:700;font-size:1.1875rem;line-height:1.35;min-height:2.7em}
+.canais{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.canais button{min-height:52px;padding:6px 14px;border:3px solid #3a4d68;border-radius:14px;background:transparent;color:var(--creme);font:800 1.0625rem Archivo,sans-serif;font-stretch:112%;text-align:left;cursor:pointer}
+.canais button:hover{border-color:var(--creme)}
+.canais button[aria-pressed=true]{background:var(--amarelo);border-color:var(--amarelo);color:var(--azul)}
 
 /* amigos */
 .amigos{padding-block:64px 72px}
 .amigos .num{background:var(--amarelo);color:var(--azul)}
-.amigos .tv{background:var(--azul2)}
+.amigos .tv{background:#33486a}
 .amigos .intro{margin-top:14px;max-width:34em}
 .dicas{margin-top:52px;display:grid;gap:22px}
 .dicas h3{margin-bottom:4px;color:var(--amarelo)}
 
 .fim{background:var(--azul2);padding-block:52px 60px;text-align:center}
 .fim .botao{margin-top:26px}
-.fim p{margin-top:34px;font-size:1rem}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:30px}
+.links a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:4px}
 
-.fim .dev{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin-top:28px}
+.fim .dev{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin-top:12px}
 .dev a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800;color:var(--amarelo);text-decoration:none}
 .dev a:hover{text-decoration:underline}
 
@@ -98,24 +147,27 @@ h3{font-weight:800;font-stretch:118%;font-size:1.25rem;line-height:1.2}
  .dicas{grid-template-columns:1fr 1fr;gap:28px 40px}
 }
 @media(min-width:1000px){
- .topo{text-align:left;padding:0;min-height:700px;display:flex;align-items:center;overflow:hidden}
- .topo picture{position:absolute;inset:0}
- .topo picture img{width:100%;height:100%;aspect-ratio:auto;object-position:12% 40%}
- .topo picture::after{inset:0;height:auto;top:0;background:linear-gradient(90deg,rgb(15 28 46/.82) 12%,rgb(15 28 46/.5) 36%,transparent 52%)}
- .chamada{margin:0;padding-left:clamp(56px,6vw,120px);width:calc(clamp(56px,6vw,120px) + 400px)}
+ .topo{text-align:left;padding:0;min-height:620px;display:flex;align-items:center;overflow:hidden}
+ .topo picture{position:absolute;inset:0 0 0 20%}
+ .topo picture img{width:100%;height:100%;aspect-ratio:auto;object-position:31% 30%}
+ .topo picture::after{inset:0 auto 0 -1px;width:60%;height:auto;background:linear-gradient(90deg,var(--azul),rgb(15 28 46/.72) 30%,transparent)}
+ .chamada{margin:0;width:100%;max-width:1120px;margin-inline:auto}
+ .chamada p,.chamada .botao{max-width:360px}
+ .tv-sec{padding-block:84px 92px}
+ .tv-grade{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:36px}
  .chamada .logo,.chamada .botao,.chamada .segundo{margin-inline:0}
  .tres{grid-template-columns:repeat(3,1fr);gap:32px}
- .chamada .sopc,.chamada .convite,.chamada .aviso{margin-inline:0}
+ .chamada .convite,.chamada .aviso{margin-inline:0}
  .logo{width:330px;max-width:none}
  .chamada p.frase{margin-inline:0}
  .instalar,.amigos{padding-block:84px 92px}
 }
-@media(min-width:1000px) and (max-width:1250px){.topo picture img{object-position:24% 40%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main>
+<p class="sopc"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7v2h3v2H7v-2h3v-2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v11h18V5Z"/></svg><span><b>Somente para PC</b> Windows 10 ou 11, em fase alfa</span></p>
 <header class="topo">
   <picture>
     <source media="(min-width:1000px)" srcset="img/capa.jpg">
@@ -124,63 +176,86 @@ h3{font-weight:800;font-stretch:118%;font-size:1.25rem;line-height:1.2}
   <div class="faixa chamada">
     <h1><img class="logo" src="img/logo.webp" width="1000" height="430" alt="Poções City"></h1>
     <p class="frase">O centro de Poções virou jogo. Baixe no PC e chame os amigos.</p>
-    <p class="sopc"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7v2h3v2H7v-2h3v-2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v11h18V5Z"/></svg><span>Somente para PC<small>Windows 10 ou 11</small></span></p>
-    <a class="botao so-pc" data-baixar href="https://github.com/C4rlitoJr/pocoes-city-downloads/releases/download/launcher-1.0.9/PocoesCityLauncher.exe">Baixar o jogo</a>
+    <a class="botao so-pc" data-baixar href="https://github.com/C4rlitoJr/pocoes-city-downloads/releases/download/launcher-1.0.9/PocoesCityLauncher.exe">Baixar pra PC</a>
     <div class="so-cel">
       <p class="aviso">Você está no celular, e o jogo não roda nele. Abra esta página no PC para baixar.</p>
       <button class="botao mandar" type="button">Mandar pro meu PC</button>
     </div>
     <div class="convite"><span class="rot">Código de convite</span><span class="cod">KPYH-5D6Z-HD0T</span><button type="button" class="copiar">Copiar</button></div>
     <a class="segundo" href="https://discord.gg/JTrvSWyuSr">Entrar no Discord</a>
-    <p class="nota">Jogo em fase alfa.</p>
   </div>
 </header>
 
-<section class="instalar" id="instalar">
+<section class="tv-sec" id="jogo">
   <div class="faixa">
-    <h2>Como baixar e instalar</h2>
+    <h2>O que dá pra fazer no jogo</h2>
+    <div class="tv-grade">
+      <div class="tvzona">
+        <div class="vidro"><video muted playsinline preload="none" poster="v/skate.jpg" width="720" height="540" aria-label="Cena do jogo"></video></div>
+        <button type="button" class="pausa">Pausar</button>
+      </div>
+      <div class="controle">
+        <p class="legenda" aria-live="off">Mande manobra na quadra e desça a ladeira da Matriz.</p>
+        <div class="canais" role="group" aria-label="Trocar a cena da TV">
+        <button type="button" data-canal="skate" data-texto="Mande manobra na quadra e desça a ladeira da Matriz." aria-pressed="true">Skate</button>
+        <button type="button" data-canal="bmx" data-texto="Empine, pule e dê mortal de bike." aria-pressed="false">BMX</button>
+        <button type="button" data-canal="sinuca" data-texto="No Corujas Bar, contra um amigo ou contra a lenda." aria-pressed="false">Sinuca</button>
+        <button type="button" data-canal="pipa" data-texto="Dê linha, puxe e corte as outras." aria-pressed="false">Pipa</button>
+        <button type="button" data-canal="paintball" data-texto="Três contra três, com amigos ou com bots." aria-pressed="false">Paintball</button>
+        <button type="button" data-canal="fliperama" data-texto="Máquinas pra jogar na Bizon Games." aria-pressed="false">Fliperama</button>
+        <button type="button" data-canal="drone" data-texto="Voe por cima dos telhados e dispute corrida." aria-pressed="false">Drone</button>
+        <button type="button" data-canal="truco" data-texto="Na mesa da calçada. Tem dama, xadrez e 21 também." aria-pressed="false">Truco</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="instalar" id="instalar">
+  <details class="faixa" open>
+    <summary><h2>Como baixar e instalar</h2><span class="so-cel">Pra quando você estiver no PC</span></summary>
     <ol class="passos tres">
       <li>
         <h3><span class="num">1</span>Baixe e abra o launcher</h3>
-        <div><p>No PC, clique em “Baixar o jogo” e abra o arquivo PocoesCityLauncher.exe.</p>
+        <div><p>No PC, clique em “Baixar pra PC” e abra o arquivo PocoesCityLauncher.exe.</p>
         <p>Se o Windows avisar que não conhece o programa, clique em “Mais informações” e depois em “Executar assim mesmo”.</p></div>
-        <div class="tv"><img src="img/windows.jpg" width="760" height="535" alt="Aviso do Windows com o botão Executar assim mesmo"></div>
+        <div class="tv"><div class="tela win" role="img" aria-label="Aviso do Windows, com o botão Executar assim mesmo em destaque"><p class="t">O Windows protegeu o computador</p><p>Aplicativo: PocoesCityLauncher.exe<br>Fornecedor: Fornecedor desconhecido</p><div class="bts"><span class="alvo">Executar assim mesmo</span><span>Não executar</span></div></div></div>
       </li>
       <li>
         <h3><span class="num">2</span>Cole o convite</h3>
         <div><p>Leia o aviso do teste alfa, cole o código e clique em “Entrar”. É só na primeira vez.</p><div class="convite"><span class="rot">Código de convite</span><span class="cod">KPYH-5D6Z-HD0T</span><button type="button" class="copiar">Copiar</button></div></div>
-        <div class="tv"><img src="img/codigo.jpg" width="760" height="535" alt="Tela do launcher pedindo o código de convite"></div>
+        <div class="tv"><div class="tela lan" role="img" aria-label="Launcher pedindo o código de convite"><p class="t">Digite seu código de convite</p><p class="campo">XXXX-XXXX-XXXX</p><p class="am">Entrar</p></div></div>
       </li>
       <li>
         <h3><span class="num">3</span>Instale e jogue</h3>
         <div><p>Clique em “Instalar” e espere baixar. O jogo ocupa pouco mais de 1 GB. Quando terminar, o botão vira “Jogar”.</p></div>
-        <div class="tv"><img src="img/jogar.jpg" width="760" height="535" alt="Launcher com o jogo instalado e o botão Jogar"></div>
+        <div class="tv"><div class="tela lan" role="img" aria-label="Launcher com o jogo instalado e o botão Jogar"><p class="am gr">Jogar</p><p class="li"><b>Poções City</b><span>Atualizado</span></p></div></div>
       </li>
     </ol>
-  </div>
+  </details>
 </section>
 
 <section class="amigos">
-  <div class="faixa">
-    <h2>Como jogar com os amigos</h2>
+  <details class="faixa" open>
+    <summary><h2>Como jogar com os amigos</h2><span class="so-cel">Até 8 pessoas na mesma sala</span></summary>
     <p class="intro">Cabem até 8 pessoas juntas no centro de Poções. Todo mundo precisa ter o jogo instalado e a Steam aberta.</p>
     <ol class="passos">
       <li>
         <h3><span class="num">1</span>Faça amizade na Steam</h3>
         <p>Na Steam, clique em “Amigos” e em “Adicionar um amigo”. Coloque o código de amigo da pessoa e espere ela aceitar.</p>
-        <div class="tv"><img src="img/steam.jpg" width="760" height="535" alt="Tela de adicionar um amigo na Steam"></div>
+        <div class="tv"><div class="tela ste" role="img" aria-label="Adicionar um amigo na Steam pelo código de amigo"><p class="t">Adicionar um amigo</p><p class="rt">Adicionar usando um código de amigo</p><div class="li"><p class="cx">Código do amigo</p><p class="az">Enviar convite</p></div></div></div>
       </li>
       <li>
         <h3><span class="num">2</span>Abra a cidade e chame</h3>
         <p>No jogo, aperte Esc e escolha “Jogar com amigos”. Só uma pessoa clica em “Abrir a cidade”. Os outros clicam em “Entrar”, do lado do nome dela.</p>
-        <div class="tv"><img src="img/entrar.jpg" width="760" height="535" alt="Lista de amigos no jogo, com o botão Entrar"></div>
+        <div class="tv"><div class="tela ent" role="img" aria-label="Lista de amigos no jogo, com o botão Entrar ao lado de quem abriu a cidade"><p class="t">Jogar com amigos</p><p class="ami on"><img src="v/skate.jpg" alt="" loading="lazy"><b>Téo do Skate</b><span>Está com a cidade aberta</span><i>Entrar</i></p><p class="ami"><img src="v/bmx.jpg" alt="" loading="lazy"><b>Duda BMX</b><span>Com o jogo aberto</span></p><p class="ami"><img src="v/pipa.jpg" alt="" loading="lazy"><b>Rei da Pipa</b><span>Na Steam</span></p></div></div>
       </li>
     </ol>
     <div class="dicas">
       <div><h3>Algum amigo não entrou?</h3><p>Quem abriu a cidade clica em “Chamar”, e o convite chega pela Steam. Confira também se todos estão na mesma versão do jogo.</p></div>
       <div><h3>A Steam mostra “Spacewar”?</h3><p>É assim mesmo. Esse nome aparece porque o jogo não tem página na loja.</p></div>
     </div>
-  </div>
+  </details>
 </section>
 
 <section class="patro">
@@ -195,16 +270,45 @@ h3{font-weight:800;font-stretch:118%;font-size:1.25rem;line-height:1.2}
 <footer class="fim">
   <div class="faixa">
     <h2>Bora pro centro de Poções?</h2>
-    <a class="botao so-pc" data-baixar href="https://github.com/C4rlitoJr/pocoes-city-downloads/releases/download/launcher-1.0.9/PocoesCityLauncher.exe">Baixar o jogo</a>
+    <a class="botao so-pc" data-baixar href="https://github.com/C4rlitoJr/pocoes-city-downloads/releases/download/launcher-1.0.9/PocoesCityLauncher.exe">Baixar pra PC</a>
     <button class="botao mandar so-cel" type="button">Mandar pro meu PC</button>
-    <p>Achou um erro? Conte no canal bugs do <a href="https://discord.gg/JTrvSWyuSr">Discord</a>.<br>Siga <a href="https://www.instagram.com/pocoescity.ba/">@pocoescity.ba</a> no Instagram.</p>
+    <nav class="links"><a href="https://www.instagram.com/pocoescity.ba/">@pocoescity.ba no Instagram</a><a href="https://discord.gg/JTrvSWyuSr">Contar um erro no Discord</a></nav>
     <p class="dev">Desenvolvido por: <a href="https://www.instagram.com/c4rlitojr/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>@c4rlitojr</a></p>
   </div>
 </footer>
 
 <script>
 const celular = document.documentElement.classList.contains("celular");
-if (celular) document.querySelectorAll("[data-baixar]").forEach(a => a.remove());
+if (celular) {
+  document.querySelectorAll("[data-baixar]").forEach(a => a.remove());
+  document.querySelectorAll("details").forEach(d => d.open = false);
+} else document.querySelectorAll("summary").forEach(x => x.tabIndex = -1);
+
+// TV: cada cena passa duas vezes e a TV troca de canal sozinha.
+{
+  const video = document.querySelector(".vidro video"), canais = [...document.querySelectorAll("[data-canal]")];
+  const legenda = document.querySelector(".legenda"), pausa = document.querySelector(".pausa");
+  let atual = 0, voltas = 0, parado = matchMedia("(prefers-reduced-motion:reduce)").matches, visivel = false;
+  const tocar = () => { if (!parado && visivel) video.play().catch(() => {}); else video.pause(); };
+  const rotulo = () => { pausa.textContent = parado ? "Tocar" : "Pausar"; };
+  const ir = n => {
+    atual = n; voltas = 0;
+    canais.forEach((c, i) => c.setAttribute("aria-pressed", i === n));
+    const c = canais[n];
+    legenda.textContent = c.dataset.texto;
+    video.poster = `v/${c.dataset.canal}.jpg`;
+    video.src = `v/${c.dataset.canal}.mp4`;
+    tocar();
+  };
+  canais.forEach((c, i) => c.addEventListener("click", () => ir(i)));
+  video.addEventListener("ended", () => { if (++voltas < 2) tocar(); else ir((atual + 1) % canais.length); });
+  pausa.addEventListener("click", () => { parado = !parado; rotulo(); tocar(); });
+  new IntersectionObserver(([e]) => {
+    visivel = e.isIntersecting;
+    if (visivel && !video.src) ir(0); else tocar();
+  }, { threshold: .35 }).observe(video);
+  rotulo();
+}
 // Aponta os botoes para o launcher mais novo; se a consulta falhar, fica o link fixo do HTML.
 (async () => {
   try {
