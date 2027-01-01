@@ -115,7 +115,7 @@ html:not(.celular) summary{pointer-events:none}
 /* a TV do personagem mostrando o jogo */
 .tv-sec{padding-block:20px 64px}
 .tv-grade{display:grid;gap:22px;margin-top:28px}
-.tvzona{position:relative;padding:5.2% 5.2% 6.4%;border-radius:34px;background:#2b3245;box-shadow:inset 0 -10px 0 #1f2536,inset 0 3px 0 #465069,0 10px 0 var(--laranja)}
+.tvzona{scroll-margin:16px;position:relative;padding:5.2% 5.2% 6.4%;border-radius:34px;background:#2b3245;box-shadow:inset 0 -10px 0 #1f2536,inset 0 3px 0 #465069,0 10px 0 var(--laranja)}
 .vidro{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 4px #131a2a,0 0 0 6px #4f8dff}
 .vidro video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .pausa{position:absolute;right:calc(5.2% + 10px);bottom:calc(6.4% + 10px);min-width:88px;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:rgb(15 28 46/.86);color:var(--creme);font:800 1rem Archivo,sans-serif;cursor:pointer}
@@ -301,13 +301,13 @@ if (celular) {
     video.src = `v/${c.dataset.canal}.mp4`;
     tocar();
   };
-  canais.forEach((c, i) => c.addEventListener("click", () => { escolhida = true; parado = false; visivel = true; rotulo(); ir(i); }));
+  canais.forEach((c, i) => c.addEventListener("click", () => { escolhida = true; parado = false; visivel = true; rotulo(); ir(i); video.closest(".tvzona").scrollIntoView({ block: "nearest" }); }));
   video.addEventListener("ended", () => { if (escolhida || ++voltas < 2) tocar(); else ir((atual + 1) % canais.length); });
   pausa.addEventListener("click", () => { parado = !parado; rotulo(); tocar(); });
   new IntersectionObserver(([e]) => {
     visivel = e.isIntersecting;
     if (visivel && !video.src) ir(0); else tocar();
-  }, { threshold: .35 }).observe(video);
+  }, { threshold: 0 }).observe(video);
   rotulo();
 }
 // Aponta os botoes para o launcher mais novo; se a consulta falhar, fica o link fixo do HTML.
